@@ -1,17 +1,18 @@
 :root {
-  color-scheme: dark;
-  --bg: #171c16; --bg-2: #20271e; --surface: #293126; --raised: #323a2d;
+  color-scheme: light;
+  --bg: #f2e3c6; --bg-2: #ebd9b8; --surface: #fbf1dc; --raised: #efdfbd;
   --green: #78865a; --forest: #45543b; --orange: #c77b43; --gold: #d9ac64;
-  --text: #f1e6d2; --muted: #b9b09e; --border: rgb(185 176 158 / 0.18);
+  --accent: #8a571f; --cream: #fbf1dc;
+  --text: #2f3524; --muted: #625a46; --border: rgb(105 92 55 / 0.22);
 
   --serif: 'Crimson Pro Variable', Georgia, serif;
   --sans: 'Nunito Sans Variable', system-ui, sans-serif;
   --s1: 0.25rem; --s2: 0.5rem; --s3: 1rem; --s4: 1.5rem; --s5: 2.5rem;
   --r-sm: 0.75rem; --r-md: 1.25rem; --r-pill: 99rem;
-  --shadow: 0 12px 32px rgb(8 12 7 / 0.4);
+  --shadow: 0 10px 28px rgb(96 72 34 / 0.16);
 
-  /* liquid glass: translucent tint, lit top edge, refracting blur */
-  --glass: linear-gradient(145deg, rgb(241 230 210 / 0.11), rgb(41 49 38 / 0.45) 40%, rgb(41 49 38 / 0.6));
-  --glass-edge: inset 0 1px 0 rgb(241 230 210 / 0.22), inset 0 -1px 0 rgb(217 172 100 / 0.12);
+  /* liquid glass: milky tint, lit top edge, refracting blur */
+  --glass: linear-gradient(145deg, rgb(255 250 236 / 0.86), rgb(251 241 220 / 0.62) 45%, rgb(249 235 207 / 0.74));
+  --glass-edge: inset 0 1px 0 rgb(255 252 242 / 0.9), inset 0 -1px 0 rgb(217 172 100 / 0.25);
   --blur: blur(18px) saturate(140%);
 }
