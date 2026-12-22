@@ -7,6 +7,7 @@ import App from './App';
 import './styles/tokens.css';
 import './styles/components.css';
 import './styles/layout.css';
+import './styles/sanctuary.css';
 
 // HashRouter: deep links and refreshes work on GitHub Pages without server rewrites.
 createRoot(document.getElementById('root')!).render(

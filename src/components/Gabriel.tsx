@@ -8,7 +8,7 @@ export default function Gabriel({ pose = 'idle' }: { pose?: GabrielPose }) {
     return (
       <div className="gabriel gabriel--empty">
         <Cat size={56} strokeWidth={1.25} aria-hidden />
-        <p>Gabriel’s cushion is ready for him.</p>
+        <p>Gabriel’s {pose} art will appear here.</p>
       </div>
     );
   return /\.(webm|mp4)$/i.test(src) ? (

@@ -1,0 +1,46 @@
+.greeting { display: flex; align-items: flex-start; gap: var(--s2); }
+.bento { display: grid; gap: var(--s3); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.25fr) minmax(0, .8fr);
+  grid-template-areas: 'gabriel tasks week' 'gabriel reading quote'; }
+.bento > * { min-width: 0; }
+.companion { grid-area: gabriel; display: flex; flex-direction: column; align-items: center; gap: var(--s3); }
+.companion__stage { flex: 1; display: grid; place-items: center; width: 100%; min-height: 18rem; }
+.area-tasks { grid-area: tasks; }
+.area-reading { grid-area: reading; }
+.area-week { grid-area: week; text-align: center; }
+.quote { grid-area: quote; display: grid; place-content: center; font: italic 1.35rem var(--serif); color: var(--accent); text-align: center; }
+
+.bubble { width: 100%; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--cream); font: inherit; color: var(--text); text-align: center; overflow-wrap: anywhere; }
+button.bubble { cursor: pointer; }
+.bubble strong { display: block; color: var(--accent); }
+.poses { display: flex; gap: var(--s1); }
+.poses button { min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--border); border-radius: var(--r-pill); background: transparent; font: inherit; color: var(--text); text-transform: capitalize; cursor: pointer; }
+.poses button[aria-pressed='true'] { background: var(--forest); color: var(--cream); }
+
+.card__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s2); }
+.card__head a { color: var(--accent); font-weight: 700; padding: var(--s2) 0; }
+.tasks { list-style: none; }
+.tasks li + li { border-top: 1px solid var(--border); }
+.tasks button, .shelf button { border: 0; background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
+.tasks button { display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s2); width: 100%; padding: var(--s3) 0; overflow-wrap: anywhere; }
+.tasks small { grid-column: 1 / -1; color: var(--muted); }
+.tag--urgent { background: #f1c3ae; }
+.tag--important { background: #f2d699; }
+.tag--later { background: #dcd5c6; }
+
+.ring { display: grid; place-items: center; width: 8rem; aspect-ratio: 1; margin: var(--s3) auto; border-radius: 50%; }
+.ring span { display: grid; place-items: center; width: 6.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--surface); font: 600 1.8rem var(--serif); }
+
+.shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+.shelf button { display: grid; align-content: start; overflow-wrap: anywhere; line-height: 1.3; }
+.shelf small { color: var(--muted); }
+.cover { display: grid; place-items: center; aspect-ratio: 2 / 3; margin-bottom: var(--s1); border-radius: var(--r-sm); overflow: hidden; background: var(--forest); color: var(--cream); }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.details { display: grid; gap: var(--s3); justify-items: start; }
+
+@media (max-width: 1200px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'gabriel tasks' 'gabriel week' 'reading quote'; }
+}
+@media (max-width: 760px) {
+  .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'gabriel' 'tasks' 'week' 'reading' 'quote'; }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
