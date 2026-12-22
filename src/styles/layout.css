@@ -1,0 +1,53 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
+h2 { font-size: 1.4rem; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.shell { min-height: 100dvh; isolation: isolate; }
+/* Atmosphere: your image (if set) over a lamplit night gradient */
+.shell::before {
+  content: ''; position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(circle at 85% 10%, rgb(217 172 100 / .22), transparent 40%),
+    radial-gradient(circle at 30% 90%, rgb(199 123 67 / .16), transparent 45%),
+    radial-gradient(circle at 45% 35%, rgb(120 134 90 / .28), transparent 50%),
+    var(--bg);
+}
+.shell[data-section='home']::before { background: linear-gradient(rgb(23 28 22 / .35), rgb(23 28 22 / .7)), var(--img-desktop) center / cover, radial-gradient(circle at 80% 10%, rgb(217 172 100 / .25), transparent 45%), radial-gradient(circle at 30% 80%, rgb(120 134 90 / .3), transparent 50%), var(--bg); }
+
+.sidebar { position: fixed; inset: var(--s3) auto var(--s3) var(--s3); width: 15.5rem; border-radius: var(--r-md); padding: var(--s4) var(--s3); overflow-y: auto; background: linear-gradient(rgb(32 39 30 / .55), rgb(32 39 30 / .75)), var(--img-sidebar) center / cover, var(--glass); }
+.brand { display: flex; align-items: center; gap: var(--s2); font: 600 1.3rem/1.1 var(--serif); text-decoration: none; }
+.brand svg { color: var(--gold); flex: none; }
+.sidebar nav { display: grid; gap: var(--s2); margin-top: var(--s5); }
+.nav-item { display: flex; align-items: center; gap: var(--s3); min-height: 48px; padding: 0 var(--s3); border-radius: var(--r-sm); text-decoration: none; color: var(--muted); font-weight: 600; transition: background .2s, color .2s; }
+.nav-item:hover { color: var(--text); background: rgb(241 230 210 / .06); }
+.nav-item.active { color: var(--text); background: linear-gradient(135deg, rgb(120 134 90 / .75), rgb(69 84 59 / .6)); box-shadow: var(--glass-edge); }
+
+.main { margin-left: 17.5rem; padding: var(--s5); max-width: 90rem; }
+.topbar, .bottom-nav { display: none; }
+
+.sanctuary { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s4); }
+.hero { display: grid; place-items: center; min-height: 26rem; }
+.stack { display: grid; gap: var(--s3); align-content: start; }
+.quote { font: italic 1.35rem var(--serif); color: var(--gold); text-align: center; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s3); }
+.panel { position: relative; min-height: 22rem; display: grid; place-content: center; justify-items: center; }
+.panel--library { background: linear-gradient(rgb(41 49 38 / .7), rgb(41 49 38 / .7)), var(--img-library) repeat, var(--glass); }
+.panel--library::after { content: ''; position: absolute; inset: 0; background: var(--img-plants) bottom / contain no-repeat; pointer-events: none; }
+.panel--dnd { background: linear-gradient(rgb(41 49 38 / .65), rgb(41 49 38 / .65)), var(--img-dnd) center / cover, var(--glass); }
+
+@media (max-width: 1100px) { .sanctuary { grid-template-columns: 1fr; } .hero { min-height: 18rem; } }
+
+@media (max-width: 760px) {
+  .sidebar { display: none; }
+  .topbar { display: flex; position: sticky; top: 0; z-index: 2; justify-content: space-between; align-items: center; padding: calc(env(safe-area-inset-top) + var(--s2)) var(--s3) var(--s2); }
+  .main { margin: 0; padding: var(--s4) var(--s3) calc(6.5rem + env(safe-area-inset-bottom)); }
+  .bottom-nav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; z-index: 2; left: var(--s2); right: var(--s2); bottom: calc(var(--s2) + env(safe-area-inset-bottom)); padding: var(--s1); border-radius: var(--r-md); }
+  .bottom-nav .nav-item { flex-direction: column; justify-content: center; gap: 2px; min-height: 56px; padding: 0; font-size: .72rem; }
+  .hero { min-height: 16rem; }
+  .shell[data-section='home']::before { background-image: linear-gradient(rgb(23 28 22 / .35), rgb(23 28 22 / .7)), var(--img-mobile); background-size: cover; background-position: center; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
