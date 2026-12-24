@@ -65,7 +65,7 @@ export default function AppShell() {
       </aside>
       <header className="topbar">
         <Brand />
-        <LockButton />
+        <LanguageSwitch />
       </header>
       <main key={lang} className="main"><Outlet /></main>
       <nav className="bottom-nav" aria-label="Main">

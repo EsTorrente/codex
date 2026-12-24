@@ -103,3 +103,9 @@
   .modal:has(.editor) { width: min(54rem, calc(100% - 4rem)); max-height: 92dvh; }
   .modal .editor .rich__page, .modal .editor textarea.paper { min-height: 44dvh; }
 }
+
+/* phones: no trill counter or lock button; the language switch lives in the top bar */
+@media (max-width: 760px) {
+  .petcount, .langswitch { display: none; }
+  .topbar .langswitch { display: flex; position: static; box-shadow: none; }
+}
