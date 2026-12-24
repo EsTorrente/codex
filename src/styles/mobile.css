@@ -70,3 +70,8 @@
 .storage-warning { position: fixed; z-index: 90; top: var(--s3); left: 50%; translate: -50%; display: flex; align-items: center; gap: var(--s3); width: min(36rem, calc(100% - 1.5rem)); padding: var(--s3) var(--s4); border: 1px solid #8d3526; border-radius: var(--r-md); background: #fbe3d3; color: #5f1f14; box-shadow: var(--shadow); }
 .storage-warning button { flex: none; min-height: 40px; padding: 0 var(--s3); border: 0; border-radius: var(--r-pill); background: #8d3526; color: #fff6e3; font: 700 .85rem var(--sans); cursor: pointer; }
 @media (max-width: 760px) { .petcount { bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); } }
+
+.langswitch { position: fixed; z-index: 3; top: var(--s3); right: var(--s3); display: flex; gap: 4px; padding: 4px; border: 1px solid #dcb583; border-radius: var(--r-pill); background: #efddb6; box-shadow: var(--shadow); }
+.langswitch button { min-width: 40px; min-height: 36px; border: 0; border-radius: var(--r-pill); background: none; color: var(--forest); font: 700 .8rem var(--sans); cursor: pointer; }
+.langswitch button[aria-pressed='true'] { background: var(--forest); color: var(--cream); }
+@media (max-width: 760px) { .langswitch { top: calc(4.5rem + env(safe-area-inset-top, 0px)); } }

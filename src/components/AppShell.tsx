@@ -5,6 +5,7 @@ import { useAutoDelete } from '../data/useAutoDelete';
 import Ambience from './Ambience';
 import Backdrop from './Backdrop';
 import Gabriel from './Gabriel';
+import LanguageSwitch, { useLang } from './LanguageSwitch';
 import StorageWarning from './StorageWarning';
 import NavItem from './NavItem';
 import { lock } from './lock/session';
@@ -34,6 +35,7 @@ export default function AppShell() {
   const section = sections.find((s) => s.path === pathname || (s.path !== '/' && pathname.startsWith(`${s.path}/`))) ?? sections[0];
 
   useAutoDelete();
+  const lang = useLang(); // a new key redraws the page, so dates follow the language
   // Your last choice is remembered on every page, the library included.
   const [tucked, setTucked] = useState(() => { try { return localStorage.getItem('codex:menu') === 'hidden'; } catch { return false; } });
   const open = onMap ? shownOnMap : !tucked;
@@ -50,7 +52,7 @@ export default function AppShell() {
 
   return (
     <div className="shell" data-section={section.short.toLowerCase()} data-nav={open ? 'open' : 'hidden'} style={images}>
-      {pathname === '/' && <><Backdrop /><Gabriel /></>}
+      {pathname === '/' && <><Backdrop /><Gabriel /><LanguageSwitch /></>}
       <StorageWarning />
       <Ambience />
       <button type="button" className="nav-toggle" aria-expanded={open} aria-label={open ? 'Hide menu' : 'Show menu'} onClick={toggle}>{open ? <PanelLeftClose size={20} /> : <PanelLeftOpen size={20} />}</button>
@@ -65,7 +67,7 @@ export default function AppShell() {
         <Brand />
         <LockButton />
       </header>
-      <main className="main"><Outlet /></main>
+      <main key={lang} className="main"><Outlet /></main>
       <nav className="bottom-nav" aria-label="Main">
         {sections.map((s) => <NavItem key={s.path} to={s.path} label={s.short} Icon={s.Icon} />)}
       </nav>
