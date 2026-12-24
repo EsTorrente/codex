@@ -1,3 +1,4 @@
+import { toPlain } from '../../data/richtext';
 import { useState, type ReactNode } from 'react';
 import { ChevronDown, GripVertical, Palette, Trash2 } from 'lucide-react';
 import Check from './Check';
@@ -74,7 +75,7 @@ export default function EntryBoard({ kind, entries, filtered, meta, onOpen, onEr
             }}>
             <button type="button" className="entry__open" onClick={() => onOpen(e)}>
               <strong>{e.icon} {e.title}</strong>
-              {e.kind === 'note' && <span className="snippet">{asNote(e).content}</span>}
+              {e.kind === 'note' && <span className="snippet">{toPlain(asNote(e).content)}</span>}
             </button>
             {e.kind === 'checklist' && (
               <ul className="rows">

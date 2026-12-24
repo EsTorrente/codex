@@ -29,7 +29,7 @@ function warn(message: string) {
 function write(path: string, init: RequestInit) {
   const next = (queues.get(path) ?? Promise.resolve()).catch(() => undefined).then(() => call(path, init));
   queues.set(path, next);
-  return next.catch((error) => { warn('That change wasn’t saved. Check your connection and try again.'); throw error; });
+  return next.catch((error) => { warn(`That change wasn’t saved. ${navigator.onLine ? (error as Error).message : 'Check your connection.'}`); throw error; });
 }
 
 function load(store: string) {

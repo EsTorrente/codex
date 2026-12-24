@@ -1,6 +1,7 @@
 import { newId } from '../../data/newId';
 import { useState, type FormEvent } from 'react';
 import { Paperclip, Sparkles } from 'lucide-react';
+import RichNote from './RichNote';
 import ItemList from './ItemList';
 import { Files, usePrefs } from './extras';
 import ReminderField from '../notify/ReminderField';
@@ -57,7 +58,7 @@ export default function EntryEditor({ initial, isNew, onSaved, onCancel }:
           </div>
           {<div className="field"><span>Colour</span><Swatches value={d.color} onChange={(color) => set({ color })} /></div>}
         </div>
-        {note && <textarea className="input paper" rows={12} aria-label="Note" placeholder="Start writing…" value={d.content ?? ''} onChange={(e) => set({ content: e.target.value })} />}
+        {note && <RichNote value={d.content} onChange={(content) => set({ content })} />}
         {d.kind === 'task' && (
           <div className="pair">
             <div className="field"><span>Priority</span><Choice label="Priority" value={d.priority!} options={priorities} onChange={(priority) => set({ priority })} /></div>

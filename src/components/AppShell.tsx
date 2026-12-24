@@ -5,6 +5,7 @@ import { useAutoDelete } from '../data/useAutoDelete';
 import Ambience from './Ambience';
 import Backdrop from './Backdrop';
 import Gabriel from './Gabriel';
+import StorageWarning from './StorageWarning';
 import NavItem from './NavItem';
 import { lock } from './lock/session';
 import { sections } from '../config/navigation';
@@ -50,6 +51,7 @@ export default function AppShell() {
   return (
     <div className="shell" data-section={section.short.toLowerCase()} data-nav={open ? 'open' : 'hidden'} style={images}>
       {pathname === '/' && <><Backdrop /><Gabriel /></>}
+      <StorageWarning />
       <Ambience />
       <button type="button" className="nav-toggle" aria-expanded={open} aria-label={open ? 'Hide menu' : 'Show menu'} onClick={toggle}>{open ? <PanelLeftClose size={20} /> : <PanelLeftOpen size={20} />}</button>
       <aside className="sidebar">

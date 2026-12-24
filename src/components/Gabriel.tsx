@@ -10,7 +10,13 @@ const lateNow = (): boolean => false;
 const poses: GabrielPose[] = ['idle', 'pets'];
 
 export default function Gabriel() {
-  const [{ sound, motion }] = usePrefs();
+  const [{ sound, motion, pets = 0 }, savePrefs] = usePrefs();
+  const [fresh, setFresh] = useState(0); // counted here, not yet saved
+  useEffect(() => {
+    if (!fresh) return;
+    const later = setTimeout(() => { void savePrefs({ pets: pets + fresh }); setFresh(0); }, 4000);
+    return () => clearTimeout(later);
+  }, [fresh]);
   const reduced = motion === false || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const still = reduced || noAlpha;
   const [late, setLate] = useState(lateNow);
@@ -33,6 +39,7 @@ export default function Gabriel() {
   };
   // stroking: purr and pet art loop for exactly as long as the hand keeps moving
   const pet = () => {
+    if (!petting) setFresh((n) => n + 1);
     clearTimeout(timer.current); timer.current = 0;
     if (clips.current.pets) clips.current.pets.loop = true;
     if (sound !== false && !purr.current) {
@@ -166,6 +173,7 @@ export default function Gabriel() {
           </div>}
           <button type="button" className="gabriel-hit" aria-label="Pet Gabriel" {...touch} /></div>
       </div>
+      <p className="petcount" aria-live="polite">♥ {pets + fresh} {pets + fresh === 1 ? 'happy trill' : 'happy trills'}</p>
     </>
   );
 }

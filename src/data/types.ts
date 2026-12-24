@@ -7,7 +7,7 @@ export interface Item { id: string; text: string; done: boolean; subs?: Item[] }
 export interface Attachment { id: string; name: string; type: string }
 export interface TagStyle { emoji: string; color: string }
 export interface Prefs {
-  loreCategories?: string[]; loreFolders?: LoreFolder[]; archiveTagStyles?: Record<string, TagStyle>; tagStyles: Record<string, TagStyle>; bookTagStyles?: Record<string, TagStyle>; autoDelete: number; sound?: boolean; motion?: boolean; done?: Record<string, string>; folders?: Folder[] }
+  loreCategories?: string[]; loreFolders?: LoreFolder[]; archiveTagStyles?: Record<string, TagStyle>; tagStyles: Record<string, TagStyle>; bookTagStyles?: Record<string, TagStyle>; pets?: number; autoDelete: number; sound?: boolean; motion?: boolean; done?: Record<string, string>; folders?: Folder[] }
 export interface LoreFolder { id: string; name: string; parent?: string }
 export interface Folder { id: string; kind: 'note' | 'checklist'; name: string; color?: string } // days, 0 = never, -1 = immediately; done = finish times of auto-deleted tasks
 

@@ -11,13 +11,18 @@ const halves = ['AM', 'PM'];
 
 /** A column that is swiped, scrolled or dragged; whatever rests in the middle is chosen. */
 function Wheel({ label, items, value, onPick }: { label: string; items: string[]; value: string; onPick: (v: string) => void }) {
+  const wraps = items.length > 2;
+  const span = items.length * ROW;
+  const rows = wraps ? [0, 1, 2, 3, 4].flatMap(() => items) : items;
+  // keeps the position inside the middle copy, so there is always more above and below
+  const around = (top: number) => (wraps ? 2 * span + (((top % span) + span) % span) : top);
   const box = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   const at = items.indexOf(value);
   const show = (i: number, smooth = true) => box.current?.scrollTo({ top: i * ROW, behavior: smooth ? 'smooth' : 'auto' });
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => show(at, false)); // once the dialog is on screen
+    const frame = requestAnimationFrame(() => show(wraps ? 2 * items.length + at : at, false)); // once the dialog is on screen
     return () => cancelAnimationFrame(frame);
   }, []);
 
@@ -47,7 +52,7 @@ function Wheel({ label, items, value, onPick }: { label: string; items: string[]
       travelled += Math.abs(dy);
       if (travelled > 4) moved.current = true;
       speed = 0.8 * (-dy / dt) + 0.2 * speed; // pixels per millisecond
-      top -= dy;
+      top = around(top - dy);
       el.scrollTop = top;
       top = el.scrollTop;
     };
@@ -62,10 +67,10 @@ function Wheel({ label, items, value, onPick }: { label: string; items: string[]
       const glide = (now: number) => {
         const dt = Math.max(0, Math.min(32, now - before));
         before = now;
-        top += speed * dt;
+        top = around(top + speed * dt);
         speed *= Math.exp(-dt / 400);
         el.scrollTop = top;
-        const atEnd = top <= 0 || top >= el.scrollHeight - el.clientHeight;
+        const atEnd = !wraps && (top <= 0 || top >= el.scrollHeight - el.clientHeight);
         if (Math.abs(speed) > 0.06 && !atEnd) frame.current = requestAnimationFrame(glide); else settle();
       };
       frame.current = requestAnimationFrame(glide);
@@ -77,12 +82,17 @@ function Wheel({ label, items, value, onPick }: { label: string; items: string[]
 
   return (
     <div className="wheel" ref={box} role="listbox" aria-label={label} tabIndex={0} onPointerDown={down}
-      onScroll={(e) => { const next = items[Math.round(e.currentTarget.scrollTop / ROW)]; if (next && next !== value) onPick(next); }}
+      onScroll={(e) => {
+        const el = e.currentTarget;
+        if (wraps && (el.scrollTop < span || el.scrollTop >= 4 * span)) el.scrollTop = around(el.scrollTop);
+        const next = items[Math.round(el.scrollTop / ROW) % items.length];
+        if (next && next !== value) onPick(next);
+      }}
       onKeyDown={(e) => {
         const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
-        if (step) { e.preventDefault(); show(at + step); }
+        if (step) { e.preventDefault(); show(Math.round(e.currentTarget.scrollTop / ROW) + step); }
       }}>
-      {items.map((x, i) => <div key={x} role="option" aria-selected={x === value} onClick={() => !moved.current && show(i)}>{x}</div>)}
+      {rows.map((x, i) => <div key={i} role="option" aria-selected={x === value} onClick={() => !moved.current && show(i)}>{x}</div>)}
     </div>
   );
 }

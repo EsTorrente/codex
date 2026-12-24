@@ -1,3 +1,4 @@
+import { toHtml } from '../../data/richtext';
 import { useState, type FormEvent } from 'react';
 import { CalendarDays, Pencil, Trash2 } from 'lucide-react';
 import Check from './Check';
@@ -46,7 +47,7 @@ export default function EntryView({ initial, onClose, onEdit }:
             <Choice label="Priority" value={d.priority!} options={priorities} onChange={(priority) => update({ ...d, priority })} />
           </div>
         )}
-        {d.kind === 'note' ? <div className="paper" style={{ background: d.color || undefined }}>{d.content || 'This page is still blank.'}</div> : (
+        {d.kind === 'note' ? <div className="paper" style={{ background: d.color || undefined }} dangerouslySetInnerHTML={{ __html: toHtml(d.content || 'This page is still blank.') }} /> : (
           <section>
             <div className="sheet__progress"><h3>{d.kind === 'checklist' ? 'Items' : 'Subtasks'}</h3><span>{progress(d)}%</span></div>
             <progress max={100} value={progress(d)} aria-label="Progress" />
