@@ -27,7 +27,7 @@ function warn(message: string) {
 
 /** Saves of the same item go one after another, so an older one can't land last. */
 function write(path: string, init: RequestInit) {
-  const next = (queues.get(path) ?? Promise.resolve()).catch(() => undefined).then(() => call(path, init));
+  const next = (queues.get(path) ?? Promise.resolve()).catch(() => undefined).then(() => call(path, init).catch(async () => { await new Promise((wait) => setTimeout(wait, 2000)); return call(path, init); }));
   queues.set(path, next);
   return next.catch((error) => { warn(`That change wasn’t saved. ${navigator.onLine ? (error as Error).message : 'Check your connection.'}`); throw error; });
 }
@@ -45,15 +45,30 @@ function load(store: string) {
 // callers get copies, as they did with the browser database
 const all = async <T>(store: string) => structuredClone([...(await load(store)).values()]) as T[];
 
+// Changes show at once and travel to Cloudflare in the background.
+let pending = 0;
+async function send(store: string, path: string, init: RequestInit) {
+  pending++;
+  const sent = write(path, init)
+    .catch((error) => { lists.delete(store); window.dispatchEvent(new Event(CHANGED)); throw error; }) // put the old version back
+    .finally(() => { pending--; });
+  if (navigator.onLine === false) await sent; // offline: let the form know, so nothing typed is lost
+  else sent.catch(() => {});
+}
+window.addEventListener('beforeunload', (e) => { if (pending) e.preventDefault(); });
+
 async function save(store: string, row: Row) {
   const json = JSON.stringify(row);
-  await write(`/records/${store}/${row.id}`, { method: 'PUT', body: json });
-  (await lists.get(store))?.set(row.id, JSON.parse(json) as Row);
+  const list = await load(store);
+  const before = list.get(row.id);
+  list.set(row.id, JSON.parse(json) as Row);
+  try { await send(store, `/records/${store}/${row.id}`, { method: 'PUT', body: json }); }
+  catch (error) { if (before) list.set(row.id, before); else list.delete(row.id); throw error; }
 }
 
 async function remove(store: string, id: string) {
-  await write(`/records/${store}/${id}`, { method: 'DELETE' });
-  (await lists.get(store))?.delete(id);
+  (await load(store)).delete(id);
+  await send(store, `/records/${store}/${id}`, { method: 'DELETE' });
 }
 
 const setting = async <T>(id: string) => structuredClone(((await load('settings')).get(id) as { value?: T } | undefined)?.value);
@@ -109,9 +124,10 @@ export const cloudRepository: Repository = {
 let version: number | undefined;
 let timer = 0;
 export async function sync() {
-  if (!isOpen() || document.visibilityState === 'hidden') return;
+  if (!isOpen() || pending || document.visibilityState === 'hidden') return;
   try {
     const next = ((await (await call('/version')).json()) as { version: number }).version;
+    if (pending) return; // our own changes are still on their way
     if (version !== undefined && next !== version) {
       lists.clear();
       window.dispatchEvent(new Event(CHANGED));

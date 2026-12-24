@@ -75,3 +75,31 @@
 .langswitch button { min-width: 40px; min-height: 36px; border: 0; border-radius: var(--r-pill); background: none; color: var(--forest); font: 700 .8rem var(--sans); cursor: pointer; }
 .langswitch button[aria-pressed='true'] { background: var(--forest); color: var(--cream); }
 @media (max-width: 760px) { .langswitch { top: calc(4.5rem + env(safe-area-inset-top, 0px)); } }
+
+/* language switch and trill counter share the bottom corner */
+.langswitch { top: auto; bottom: var(--s3); }
+.petcount { display: flex; align-items: center; min-height: 46px; margin: 0; right: calc(var(--s3) + 9.5rem); }
+@media (max-width: 760px) { .langswitch { top: auto; bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); } }
+
+/* calendar month bar: arrows and hover belong to the green pill */
+.calendar .cal-nav .btn { border-color: transparent; background: rgb(255 246 227 / .14); box-shadow: none; color: #fbf1dc; }
+.calendar .cal-nav .btn:hover, .calendar .cal-nav h2 button:hover { background: rgb(255 246 227 / .28); color: #fff6e3; }
+
+/* note tools: grouped, coloured by family, lit when in use */
+.rich__tools { gap: var(--s2); padding: 0; border: 0; background: none; }
+.rich__group { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: var(--tint); }
+.rich__group--heads { --tint: #dbe0c2; --deep: #45543b; }
+.rich__group--marks { --tint: #f3d9b8; --deep: #9c5424; }
+.rich__group--lists { --tint: #cfe0dd; --deep: #3b697d; }
+.rich__group--inks { --tint: #eeddd9; --deep: #94405a; gap: 6px; padding: 7px 10px; }
+.rich__tools .rich__group button:not(.rich__colour) { background: transparent; transition: background-color .15s, scale .1s; }
+.rich__tools .rich__group button:not(.rich__colour):hover { background: #fff6e3; }
+.rich__tools .rich__group button:not(.rich__colour)[aria-pressed='true'] { background: var(--deep); color: #fff6e3; }
+.rich__tools button:active { scale: .9; }
+.rich__tools .rich__colour[aria-pressed='true'] { outline: 2px solid var(--deep); outline-offset: 2px; scale: 1.1; }
+
+/* room to write on a computer */
+@media (min-width: 761px) {
+  .modal:has(.editor) { width: min(54rem, calc(100% - 4rem)); max-height: 92dvh; }
+  .modal .editor .rich__page, .modal .editor textarea.paper { min-height: 44dvh; }
+}
