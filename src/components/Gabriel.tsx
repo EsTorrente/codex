@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent as Press } from 'react';
+import { Heart } from 'lucide-react';
 import { usePrefs } from './quests/extras';
 import { assets, gabrielRig as rig, type GabrielPose } from '../config/assets';
 
@@ -156,7 +157,14 @@ export default function Gabriel() {
         </div>
       </div>
       <div className="backdrop gabriel-layer gabriel-layer--hit">
-        <div className="gabriel-canvas"><button type="button" className="gabriel-hit" aria-label="Pet Gabriel" {...touch} /></div>
+        <div className="gabriel-canvas">
+          {petting && !reduced && <div className="hearts" aria-hidden style={{
+            left: `${rig.pupils.reduce((n, p) => n + p.x + p.size / 2, 0) / rig.pupils.length / 38.4}%`,
+            top: `${rig.pupils.reduce((n, p) => n + p.y, 0) / rig.pupils.length / 21.6}%`,
+          }}>
+            {[-6, 3, -2, 7, -8, 1, 5].map((x, i) => <Heart key={i} style={{ left: `${x}vmin`, animationDelay: `${i * 0.28}s` }} />)}
+          </div>}
+          <button type="button" className="gabriel-hit" aria-label="Pet Gabriel" {...touch} /></div>
       </div>
     </>
   );

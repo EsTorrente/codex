@@ -21,23 +21,58 @@ function Wheel({ label, items, value, onPick }: { label: string; items: string[]
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // touch and wheel scroll by themselves; a mouse needs help to drag
+  // finger and mouse share one drag, so a flick keeps rolling and slows down softly
+  const frame = useRef(0);
+  const timer = useRef(0);
+  useEffect(() => () => { cancelAnimationFrame(frame.current); clearTimeout(timer.current); }, []);
+
   const down = (e: PointerEvent<HTMLDivElement>) => {
-    moved.current = false;
-    if (e.pointerType !== 'mouse' || e.button) return;
-    const el = e.currentTarget, y = e.clientY, top = el.scrollTop;
-    const move = (m: globalThis.PointerEvent) => {
-      if (Math.abs(m.clientY - y) > 4) { moved.current = true; el.classList.add('wheel--drag'); }
-      el.scrollTop = top - (m.clientY - y);
+    if (e.button || !e.isPrimary) return;
+    const el = e.currentTarget, id = e.pointerId;
+    // a touch on a rolling wheel only stops it
+    moved.current = el.classList.contains('wheel--drag');
+    cancelAnimationFrame(frame.current);
+    clearTimeout(timer.current);
+    el.classList.add('wheel--drag');
+    let y = e.clientY, time = e.timeStamp, speed = 0, travelled = 0, top = el.scrollTop;
+
+    const settle = () => {
+      show(Math.round(el.scrollTop / ROW));
+      timer.current = window.setTimeout(() => el.classList.remove('wheel--drag'), 350);
     };
-    const up = () => {
+    const move = (m: globalThis.PointerEvent) => {
+      if (m.pointerId !== id) return;
+      const dy = m.clientY - y, dt = Math.max(1, m.timeStamp - time);
+      y = m.clientY; time = m.timeStamp;
+      travelled += Math.abs(dy);
+      if (travelled > 4) moved.current = true;
+      speed = 0.8 * (-dy / dt) + 0.2 * speed; // pixels per millisecond
+      top -= dy;
+      el.scrollTop = top;
+      top = el.scrollTop;
+    };
+    const up = (u: globalThis.PointerEvent) => {
+      if (u.pointerId !== id) return;
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
-      el.classList.remove('wheel--drag');
-      if (moved.current) show(Math.round(el.scrollTop / ROW));
+      window.removeEventListener('pointercancel', up);
+      if (u.timeStamp - time > 80) speed = 0; // held still before letting go
+      speed = Math.max(-4, Math.min(4, speed));
+      let before = performance.now();
+      const glide = (now: number) => {
+        const dt = Math.max(0, Math.min(32, now - before));
+        before = now;
+        top += speed * dt;
+        speed *= Math.exp(-dt / 400);
+        el.scrollTop = top;
+        const atEnd = top <= 0 || top >= el.scrollHeight - el.clientHeight;
+        if (Math.abs(speed) > 0.06 && !atEnd) frame.current = requestAnimationFrame(glide); else settle();
+      };
+      frame.current = requestAnimationFrame(glide);
     };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
   };
 
   return (

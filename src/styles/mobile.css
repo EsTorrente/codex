@@ -1,7 +1,7 @@
 /* Loaded last: the time wheels, the arrange bar and phone layout fixes. */
 .wheels { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: var(--s3); }
 .wheels::before { content: ''; position: absolute; inset: 88px 0 auto; height: 44px; border-block: 1px solid #b98a45; background: rgb(185 138 69 / .14); pointer-events: none; }
-.wheel { height: 220px; overflow-y: auto; padding-block: 88px; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; text-align: center; cursor: grab; user-select: none; -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); }
+.wheel { height: 220px; overflow-y: auto; padding-block: 88px; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; text-align: center; cursor: grab; touch-action: none; user-select: none; -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); }
 .wheel::-webkit-scrollbar { display: none; }
 .wheel--drag { scroll-snap-type: none; cursor: grabbing; }
 .wheel > div { height: 44px; line-height: 44px; scroll-snap-align: center; color: var(--muted); font-size: 1.25rem; }
@@ -30,3 +30,9 @@
   .arrange-bar button { padding: 0 var(--s2); }
   .arrange-bar span { display: none; }
 }
+
+/* hearts that drift up from Gabriel's head while he is petted */
+.hearts { position: absolute; width: 0; height: 0; pointer-events: none; }
+.hearts svg { position: absolute; top: 0; width: clamp(16px, 3.2vmin, 34px); height: auto; fill: #e0787a; stroke: #fff1dc; stroke-width: 2; opacity: 0; filter: drop-shadow(0 2px 3px rgb(80 30 20 / .35)); animation: heart-rise 2s ease-out infinite; }
+.hearts svg:nth-child(even) { width: clamp(12px, 2.3vmin, 24px); fill: #e9a15b; }
+@keyframes heart-rise { 0% { opacity: 0; translate: 0 2vmin; scale: .4; } 20% { opacity: 1; scale: 1; } 100% { opacity: 0; translate: 2vmin -14vmin; rotate: 18deg; } }
