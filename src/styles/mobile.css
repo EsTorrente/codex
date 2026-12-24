@@ -1,0 +1,32 @@
+/* Loaded last: the time wheels, the arrange bar and phone layout fixes. */
+.wheels { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: var(--s3); }
+.wheels::before { content: ''; position: absolute; inset: 88px 0 auto; height: 44px; border-block: 1px solid #b98a45; background: rgb(185 138 69 / .14); pointer-events: none; }
+.wheel { height: 220px; overflow-y: auto; padding-block: 88px; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; text-align: center; cursor: grab; user-select: none; -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); }
+.wheel::-webkit-scrollbar { display: none; }
+.wheel--drag { scroll-snap-type: none; cursor: grabbing; }
+.wheel > div { height: 44px; line-height: 44px; scroll-snap-align: center; color: var(--muted); font-size: 1.25rem; }
+.wheel > div[aria-selected='true'] { color: var(--forest); font-weight: 800; font-size: 1.6rem; }
+.arrange-bar { position: absolute; z-index: 5; bottom: var(--s3); left: 50%; translate: -50%; display: flex; gap: 4px; max-width: calc(100% - 1rem); padding: 5px; border: 1px solid #dcb583; border-radius: var(--r-pill); background: #f9e7c8; box-shadow: 0 8px 20px rgb(0 0 0 / .4); }
+.arrange-bar button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 0 var(--s3); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--forest); font: 700 .85rem var(--sans); white-space: nowrap; cursor: pointer; }
+.arrange-bar button:disabled { opacity: .35; cursor: default; }
+.arrange-bar button:last-child { background: var(--forest); color: var(--cream); }
+
+/* the cover keeps the exact shape it was cropped to */
+.profile .book-art { align-self: flex-start; height: auto; padding: 0; overflow: hidden; background: none; }
+.profile .book-art .art { display: block; width: 100%; height: auto; }
+
+.case li, .case li a { -webkit-touch-callout: none; user-select: none; }
+@media (hover: none) { .peek { display: none; } }
+
+@media (max-width: 760px) {
+  .peek { display: none; }
+  .toolbar .choice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .toolbar .choice button { justify-content: center; min-width: 0; padding: 0 4px; font-size: .82rem; }
+  .pillrow.seg { width: 100%; }
+  .pillrow.seg button { flex: 1 1 auto; justify-content: center; padding: 0 var(--s2); }
+  .profile ~ .card .pills { display: flex; flex-wrap: nowrap; gap: 4px; }
+  .profile ~ .card .pills .btn { flex: 1; min-width: 0; padding: 0 4px; }
+  .profile .book-art { align-self: center; }
+  .arrange-bar button { padding: 0 var(--s2); }
+  .arrange-bar span { display: none; }
+}

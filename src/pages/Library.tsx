@@ -1,7 +1,7 @@
 import { newId } from '../data/newId';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, BookPlus, Check, Pencil, Plus, SlidersHorizontal, Star, Tags } from 'lucide-react';
+import { BookOpen, BookPlus, Check, Pencil, Plus, SlidersHorizontal, Star, Tags, Redo2, Undo2 } from 'lucide-react';
 import BookDialog from '../components/library/BookDialog';
 import Bookcase from '../components/library/Bookcase';
 import ShelfDialog from '../components/library/ShelfDialog';
@@ -10,6 +10,7 @@ import { EntryTag, usePrefs } from '../components/quests/extras';
 import { Popover, TagEditor } from '../components/quests/pickers';
 import { Button, Modal } from '../components/ui';
 import { statusLabel } from '../data/dashboard';
+import useShelfHistory from '../components/library/useShelfHistory';
 import { useFileUrl, useLibrary } from '../data/library';
 import type { Book, Shelf } from '../data/types';
 
@@ -26,6 +27,9 @@ export default function Library() {
   const shown = data?.books.find((b) => b.id === peek?.id);
   const cover = useFileUrl(shown?.cover);
   const [prefs] = usePrefs();
+  const history = useShelfHistory(data?.shelves, arrange);
+  // only a real pointer on a wide screen gets the preview; on touch it swallowed the first tap
+  const look = (b?: Book) => { if (window.matchMedia('(hover: hover) and (min-width: 761px)').matches) setPeek(b); };
   if (error) return <p role="alert">The library couldn’t be opened. Reload to try again.</p>;
   if (!data) return <p>Opening the library…</p>;
   const { books, shelves } = data;
@@ -92,10 +96,16 @@ export default function Library() {
       <div className="case-wrap">
         <div className="lib-scroll" data-scroll>
           {searching
-            ? <Bookcase key="found" books={found} shelves={results} readOnly empty="No books match. Try another word or filter." onPeek={setPeek} />
-            : <Bookcase books={books} shelves={shelves} arrange={arrange} empty="Create your first shelf, then fill it with stories." onPeek={setPeek} />}
+            ? <Bookcase key="found" books={found} shelves={results} readOnly empty="No books match. Try another word or filter." onPeek={look} />
+            : <Bookcase books={books} shelves={shelves} arrange={arrange} empty="Create your first shelf, then fill it with stories." onPeek={look} />}
         </div>
-        {!searching && shelves.length > 0 && <button type="button" className="fab" aria-pressed={arrange} aria-label={arrange ? 'Done arranging' : 'Arrange and edit shelves'} title={arrange ? 'Done' : 'Arrange and edit shelves'} onClick={() => setArrange(!arrange)}>{arrange ? <Check /> : <Pencil />}</button>}
+        {!searching && !arrange && shelves.length > 0 && <button type="button" className="fab" aria-pressed={arrange} aria-label={arrange ? 'Done arranging' : 'Arrange and edit shelves'} title={arrange ? 'Done' : 'Arrange and edit shelves'} onClick={() => setArrange(!arrange)}>{arrange ? <Check /> : <Pencil />}</button>}
+        {!searching && arrange && <div className="arrange-bar" role="toolbar" aria-label="Arranging">
+          <button type="button" aria-label="Undo" disabled={!history.canUndo} onClick={() => void history.undo()}><Undo2 size={18} aria-hidden /><span>Undo</span></button>
+          <button type="button" aria-label="Redo" disabled={!history.canRedo} onClick={() => void history.redo()}><Redo2 size={18} aria-hidden /><span>Redo</span></button>
+          <button type="button" disabled={!history.canUndo} onClick={async () => { await history.revert(); setArrange(false); }}>Cancel changes</button>
+          <button type="button" onClick={() => setArrange(false)}><Check size={18} aria-hidden />Done</button>
+        </div>}
       </div>
       <Modal open={adding === 'tags'} icon={<Tags aria-hidden />} title="Book tags" onClose={() => setAdding(undefined)}>
         {adding === 'tags' && <TagEditor scope="book" manage tags={[]} onChange={() => {}} />}

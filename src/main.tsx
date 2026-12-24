@@ -15,6 +15,7 @@ import './styles/library.css';
 import './styles/archives.css';
 import './styles/calendar.css';
 import './styles/lock.css';
+import './styles/mobile.css';
 
 // HashRouter: deep links and refreshes work on GitHub Pages without server rewrites.
 createRoot(document.getElementById('root')!).render(

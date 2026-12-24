@@ -4,8 +4,9 @@ import { assets, gabrielRig as rig, type GabrielPose } from '../config/assets';
 
 // Safari and iOS can't show transparent WebM, so they get the still art instead.
 const noAlpha = /iPad|iPhone|iPod/.test(navigator.userAgent) || /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-const lateNow = () => { const h = new Date().getHours(); return h >= rig.sleepFrom || h < rig.wakeAt; };
-const poses = Object.keys(assets.gabriel) as GabrielPose[];
+// Sleeping is switched off until its animation is redrawn.
+const lateNow = (): boolean => false;
+const poses: GabrielPose[] = ['idle', 'pets'];
 
 export default function Gabriel() {
   const [{ sound, motion }] = usePrefs();
