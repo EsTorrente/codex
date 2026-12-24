@@ -1,8 +1,8 @@
 import { newId } from './newId';
-import { indexedDbRepository } from './indexedDb';
+import { cloudRepository } from './cloud';
 import type { Book, Repository, Task } from './types';
 
-export const repo: Repository = indexedDbRepository; // swap the backend here
+export const repo: Repository = cloudRepository; // swap the backend here
 export const CHANGED = 'grimoire:changed';
 
 // Development only: add test data from the browser console until the editors exist.

@@ -29,3 +29,12 @@ export async function unlock(password: string) {
   if (!response.ok || !data.token) throw new Error(data.error ?? 'Something went wrong. Try again.');
   set(data.token);
 }
+
+/** A request to the private backend, carrying the pass. */
+export async function api(path: string, init: RequestInit = {}) {
+  const headers = new Headers(init.headers);
+  headers.set('Authorization', `Bearer ${token}`);
+  const response = await fetch(`${API_URL.replace(/\/+$/, '')}${path}`, { ...init, headers });
+  if (response.status === 401) lock();
+  return response;
+}
