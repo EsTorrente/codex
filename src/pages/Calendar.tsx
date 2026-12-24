@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { CalendarDays, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Maximize2, Plus } from 'lucide-react';
 import DayView from '../components/calendar/DayView';
 import ItemButton from '../components/calendar/ItemButton';
 import { blankEvent, EventEditor, useItemDetails } from '../components/calendar/EventDialogs';
 import MonthJump from '../components/calendar/MonthJump';
 import { Button, SectionHeading } from '../components/ui';
-import { addDays, fromIso, iso, itemsBetween, mondayOf, useCalendar } from '../data/calendar';
+import { addDays, fromIso, iso, itemsBetween, mondayOf, typeColor, useCalendar } from '../data/calendar';
 import type { CalendarEvent } from '../data/types';
 
 export default function Calendar() {
@@ -26,35 +26,42 @@ export default function Calendar() {
   const items = itemsBetween(start, days[days.length - 1], data);
   const on = (date: string) => items.filter((i) => i.date === date);
   const step = (n: number) => setSelected(iso(view === 'day' ? addDays(day, n) : new Date(day.getFullYear(), day.getMonth() + n, 1)));
+  const openDay = (date: string) => { setSelected(date); setView('day'); window.scrollTo(0, 0); };
+  // phones preview the day underneath first; a second tap opens it
   const pick = (date: string) => {
-    setSelected(date);
-    if (window.matchMedia('(min-width: 761px)').matches) setView('day'); // phones show the agenda underneath
+    if (date === selected || window.matchMedia('(min-width: 761px)').matches) openDay(date); else setSelected(date);
   };
+  const thisMonth = today.slice(0, 7) === selected.slice(0, 7);
+  const dayName = day.toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' });
 
   return (
     <div className="questpage parchment calendar">
-      <SectionHeading title="Calendar" subtitle="Quests, sessions and plans, all in one place." />
+      {view === 'month'
+        ? <SectionHeading title="Calendar" subtitle="Quests, sessions and plans, all in one place." />
+        : <div className="cal-back"><Button variant="ghost" onClick={() => setView('month')}><ArrowLeft size={18} />Back to month</Button>{selected === today && <span className="cal-today">Today</span>}</div>}
       <div className="toolbar">
         <div className="cal-nav">
           <Button variant="ghost" aria-label={`Previous ${view}`} onClick={() => step(-1)}><ChevronLeft size={20} /></Button>
-          <h2 aria-live="polite"><button type="button" title="Choose month and year" onClick={() => setJumping(true)}>{day.toLocaleDateString('en', view === 'day' ? { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' } : { month: 'long', year: 'numeric' })}</button></h2>
+          <h2 aria-live="polite"><button type="button" title="Choose month and year" onClick={() => setJumping(true)}>{view === 'day' ? dayName : day.toLocaleDateString('en', { month: 'long', year: 'numeric' })}</button></h2>
           <Button variant="ghost" aria-label={`Next ${view}`} onClick={() => step(1)}><ChevronRight size={20} /></Button>
-          <Button variant="secondary" onClick={() => { setSelected(today); setView('day'); }}>Today</Button>
-          {view === 'day' && <Button variant="secondary" onClick={() => setView('month')}><CalendarDays size={16} />Month</Button>}
+          {view === 'month' && !thisMonth && <button type="button" className="cal-jump" onClick={() => setSelected(today)}>Back to this month</button>}
         </div>
         <Button onClick={() => setAdding(blankEvent(selected))}><Plus size={18} />New event</Button>
       </div>
 
       {view === 'day' ? <DayView key={selected} items={on(selected)} onOpen={open} /> : (
         <>
+          <div className="cal-legend">{([['Quest deadlines', typeColor.quest], ['D&D sessions', typeColor.session], ['Events', typeColor.event]] as const).map(([name, color]) => <span key={name}><i style={{ background: color }} />{name}</span>)}<small>Choose a day to open it.</small></div>
           <div className="month">
             {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <b key={d}>{d}</b>)}
             {days.map((d) => {
               const date = iso(d), list = on(date);
               return (
-                <div key={date} className={`month__day${d.getMonth() !== month.getMonth() ? ' month__day--out' : ''}${date === today ? ' month__day--today' : ''}${date === selected ? ' month__day--on' : ''}`}>
-                  <button type="button" className="month__num" aria-label={`${d.toLocaleDateString('en', { month: 'long', day: 'numeric' })}, ${list.length} items`} onClick={() => pick(date)}>
+                <div key={date} className={`month__day${d.getMonth() !== month.getMonth() ? ' month__day--out' : ''}${d.getDay() % 6 === 0 ? ' month__day--weekend' : ''}${date === today ? ' month__day--today' : ''}${date === selected ? ' month__day--on' : ''}`}>
+                  <button type="button" className="month__num" aria-label={`Open ${d.toLocaleDateString('en', { month: 'long', day: 'numeric' })}, ${list.length} items`} onClick={() => pick(date)}>
                     <span>{d.getDate()}</span>
+                    {date === today && <b>Today</b>}
+                    <Maximize2 size={14} aria-hidden />
                     <i>{list.slice(0, 3).map((i) => <em key={i.key} style={{ background: i.color }} />)}</i>
                   </button>
                   {list.slice(0, 3).map((i) => <ItemButton key={i.key} item={i} onOpen={open} />)}
@@ -64,7 +71,7 @@ export default function Calendar() {
             })}
           </div>
           <section className="agenda">
-            <h3>{day.toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' })}</h3>
+            <header><h3>{dayName}</h3><Button variant="secondary" onClick={() => openDay(selected)}><Maximize2 size={16} />Open day</Button></header>
             {on(selected).length ? on(selected).map((i) => <ItemButton key={i.key} item={i} when="" onOpen={open} />) : <p>Nothing planned. A quiet day.</p>}
           </section>
         </>
