@@ -46,12 +46,12 @@ export default function Calendar() {
           <Button variant="ghost" aria-label={`Next ${view}`} onClick={() => step(1)}><ChevronRight size={20} /></Button>
           {view === 'month' && !thisMonth && <button type="button" className="cal-jump" onClick={() => setSelected(today)}>Back to this month</button>}
         </div>
+        {view === 'month' && <div className="cal-legend">{([['Quest deadlines', typeColor.quest], ['D&D sessions', typeColor.session], ['Events', typeColor.event]] as const).map(([name, color]) => <span key={name}><i style={{ background: color }} />{name}</span>)}</div>}
         <Button onClick={() => setAdding(blankEvent(selected))}><Plus size={18} />New event</Button>
       </div>
 
       {view === 'day' ? <DayView key={selected} items={on(selected)} onOpen={open} /> : (
         <>
-          <div className="cal-legend">{([['Quest deadlines', typeColor.quest], ['D&D sessions', typeColor.session], ['Events', typeColor.event]] as const).map(([name, color]) => <span key={name}><i style={{ background: color }} />{name}</span>)}<small>Choose a day to open it.</small></div>
           <div className="month">
             {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <b key={d}>{d}</b>)}
             {days.map((d) => {

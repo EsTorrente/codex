@@ -88,3 +88,15 @@
   .month__day:hover { box-shadow: none; }
   .month__day.month__day--on { background: #e6d3a9; box-shadow: 0 0 0 2px var(--forest); }
 }
+
+/* month bar: one pill for moving, a key beside it, the action on the right */
+.calendar .cal-nav { padding: 4px; border: 1px solid #dcb583; border-radius: var(--r-pill); background: #e6d3a9; }
+.calendar .cal-legend { margin: 0 auto 0 var(--s3); }
+.calendar .month > b { padding: var(--s2) 0; background: #e6d3a9; box-shadow: 4px 0 0 #e6d3a9; }
+.calendar .month > b:first-of-type { border-radius: var(--r-pill) 0 0 var(--r-pill); }
+.calendar .month > b:nth-of-type(7) { border-radius: 0 var(--r-pill) var(--r-pill) 0; box-shadow: none; }
+/* hour labels sit beside their line, never on it */
+.timetable .timetable__hour { height: 0; background: none; padding-left: 8px; }
+.timetable__hour { display: flex; align-items: center; }
+.timetable__hour::after { content: ''; position: absolute; left: 3.5rem; right: 0; top: 0; height: 1px; background: #ead7ad; }
+@media (max-width: 760px) { .calendar .cal-legend { margin: 0 auto; } .calendar .month > b { font-size: .75rem; box-shadow: 2px 0 0 #e6d3a9; } .calendar .month > b:nth-of-type(7) { box-shadow: none; } }

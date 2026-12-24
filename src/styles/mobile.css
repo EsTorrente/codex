@@ -36,3 +36,5 @@
 .hearts svg { position: absolute; top: 0; width: clamp(16px, 3.2vmin, 34px); height: auto; fill: #e0787a; stroke: #fff1dc; stroke-width: 2; opacity: 0; filter: drop-shadow(0 2px 3px rgb(80 30 20 / .35)); animation: heart-rise 2s ease-out infinite; }
 .hearts svg:nth-child(even) { width: clamp(12px, 2.3vmin, 24px); fill: #e9a15b; }
 @keyframes heart-rise { 0% { opacity: 0; translate: 0 2vmin; scale: .4; } 20% { opacity: 1; scale: 1; } 100% { opacity: 0; translate: 2vmin -14vmin; rotate: 18deg; } }
+.reminder { display: grid; gap: var(--s2); min-width: 0; margin: 0; padding: var(--s3); border: 1px solid #dcb583; border-radius: var(--r-md); }
+.reminder legend { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; font-weight: 700; }

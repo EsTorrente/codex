@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Pencil, Trash2 } from 'lucide-react';
 import EntryPanel from '../quests/EntryPanel';
+import ReminderField from '../notify/ReminderField';
 import TimePicker from '../archives/TimePicker';
 import { EmojiPicker, Swatches } from '../quests/pickers';
 import { Button, Modal } from '../ui';
@@ -40,6 +41,7 @@ export function EventEditor({ initial, onClose }: { initial: CalendarEvent; onCl
         </div>
         {(d.start || d.end) && <button type="button" className="linkish" onClick={() => set({ start: '', end: '' })}>Clear times</button>}
         <div className="field"><span>Colour</span><Swatches value={d.color} onChange={(color) => set({ color })} /></div>
+        <ReminderField value={d.reminder} due={d.date} onChange={(reminder) => set({ reminder })} />
         <label className="field"><span>Notes (optional)</span><textarea className="input" rows={3} value={d.notes ?? ''} onChange={(e) => set({ notes: e.target.value })} /></label>
         {error && <p role="alert">{error}</p>}
         <footer><Button variant="ghost" className="cancel" onClick={onClose}>Cancel</Button><Button type="submit">Save event</Button></footer>

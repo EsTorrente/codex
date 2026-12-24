@@ -1,0 +1,1 @@
+{ "name": "Codex", "short_name": "Codex", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#F2E3C6", "theme_color": "#F2E3C6", "icons": [{ "src": "assets/icon.png", "sizes": "any", "type": "image/png" }] }

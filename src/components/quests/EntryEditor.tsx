@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { Paperclip, Sparkles } from 'lucide-react';
 import ItemList from './ItemList';
 import { Files, usePrefs } from './extras';
+import ReminderField from '../notify/ReminderField';
 import { EmojiPicker, Swatches, TagEditor } from './pickers';
 import { repo } from '../../data';
 import { Choice, priorities, statuses } from './labels';
@@ -76,6 +77,7 @@ export default function EntryEditor({ initial, isNew, onSaved, onCancel }:
             <label className="field"><span>Additional notes</span><textarea className="input" rows={2} placeholder="Add any extra notes…" value={d.notes ?? ''} onChange={(e) => set({ notes: e.target.value })} /></label>
           </>
         )}
+        <ReminderField value={d.reminder} due={d.kind === 'task' ? d.deadline : undefined} onChange={(reminder) => set({ reminder })} />
         <TagEditor tags={d.tags ?? []} onChange={(tags) => set({ tags })} />
         <label className="attach"><Paperclip size={15} />Attach images or files (10 MB max)<input type="file" multiple onChange={(e) => {
           const added = [...(e.target.files ?? [])].filter((f) => f.size <= 10_000_000).map((f) => {

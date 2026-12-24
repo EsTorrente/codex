@@ -11,7 +11,10 @@ export interface Prefs {
 export interface LoreFolder { id: string; name: string; parent?: string }
 export interface Folder { id: string; kind: 'note' | 'checklist'; name: string; color?: string } // days, 0 = never, -1 = immediately; done = finish times of auto-deleted tasks
 
+export interface Reminder { on?: string; before: number[]; at: string }
+
 interface Base {
+  reminder?: Reminder;
   folder?: string;
   order?: number;
   icon?: string;
@@ -79,7 +82,7 @@ export interface Archive {
   log?: Partial<Record<'sessions' | 'events', { text: string; date: string }[]>>;
 }
 
-export interface CalendarEvent { id: string; title: string; icon?: string; date: string; start?: string; end?: string; color?: string; notes?: string }
+export interface CalendarEvent { id: string; title: string; icon?: string; date: string; start?: string; end?: string; color?: string; notes?: string; reminder?: Reminder }
 
 export interface Repository {
   listEvents(): Promise<CalendarEvent[]>;
