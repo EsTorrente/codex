@@ -1,6 +1,6 @@
 import type { Book, BookStatus, Priority, Task } from './types';
 
-export const priorityLabel: Record<Priority, string> = { urgent: 'Urgent', important: 'Important', later: 'Later' };
+export const priorityLabel: Record<Priority, string> = { urgent: 'Urgent', important: 'Important', later: 'Not urgent' };
 export const statusLabel: Record<BookStatus, string> = { 'to-read': 'To read', reading: 'Reading', finished: 'Finished' };
 
 const utc = (y: number, m: number, d: number) => Date.UTC(y, m, d) / 86_400_000;
@@ -17,7 +17,7 @@ export function daysLabel(deadline: string) {
   const n = daysUntil(deadline);
   if (n === 0) return 'Today';
   if (n === 1) return 'Tomorrow';
-  return n > 0 ? `In ${n} days` : `${-n} day${n === -1 ? '' : 's'} ago`;
+  return n > 0 ? `In ${n} days` : `Overdue by ${-n} day${n === -1 ? '' : 's'}`;
 }
 
 /** Unfinished tasks, earliest deadline first, undated last. */
@@ -41,4 +41,13 @@ export function reminder(tasks: Task[], books: Book[]): { text: string; task?: T
   const book = books.find((b) => b.status === 'to-read') ?? books.find((b) => b.status === 'reading') ?? books[0];
   if (book) return { book, text: `How about some time with “${book.title}”?` };
   return { text: 'Welcome! Make yourself cozy. I’m glad you’re here.' };
+}
+
+/** Tasks finished on each day of this week, Monday first. */
+export function weekBars(tasks: Task[], now = new Date()) {
+  const first = now.getDate() - ((now.getDay() + 6) % 7);
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = new Date(now.getFullYear(), now.getMonth(), first + i).toDateString();
+    return tasks.filter((t) => t.status === 'finished' && t.completedAt && new Date(t.completedAt).toDateString() === day).length;
+  });
 }

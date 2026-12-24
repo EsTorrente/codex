@@ -1,0 +1,54 @@
+.cal-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.cal-nav h2 { min-width: 12rem; text-align: center; }
+.cal-item { display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; min-height: 26px; padding: 2px 6px; border: 1px solid rgb(69 84 59 / .22); border-radius: 8px; font: 600 .75rem var(--sans); color: #2f3524; text-align: left; cursor: pointer; }
+.cal-item svg { flex: none; }
+.cal-item span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cal-item small { margin-left: auto; white-space: nowrap; }
+.month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.month > b { text-align: center; font: 600 1rem var(--serif); color: var(--muted); }
+.month__day { display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 7rem; padding: 4px; border: 1px solid #e3cc9d; border-radius: var(--r-sm); background: #fff6e3; }
+.month__day--out { opacity: .55; }
+.month__day--today { border: 2px solid var(--forest); }
+.month__num { display: grid; justify-items: start; align-content: start; min-height: 28px; border: 0; background: none; font: 700 .85rem var(--sans); color: var(--text); cursor: pointer; }
+.month__num i { display: none; gap: 2px; }
+.month__num em { width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(47 53 36 / .35); }
+.month__more { font-size: .75rem; }
+.agenda { display: none; }
+.allday { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
+.allday .cal-item { width: auto; max-width: 100%; min-height: 36px; }
+.timetable { max-height: 62dvh; overflow-y: auto; border: 1px solid #e3cc9d; border-radius: var(--r-sm); background: #fff6e3; }
+.timetable__grid { position: relative; margin: 10px 0; }
+.timetable__hour { position: absolute; left: 0; right: 0; height: 1px; background: #ead7ad; font-size: .72rem; line-height: 1; color: var(--muted); padding-left: 6px; }
+.timetable__events { position: absolute; inset: 0 8px 0 3.5rem; }
+.timetable__events .cal-item { position: absolute; align-items: flex-start; flex-wrap: wrap; align-content: flex-start; overflow: hidden; }
+.week-events { display: grid; gap: var(--s1); max-height: 15rem; overflow-y: auto; }
+.week-events .cal-item { min-height: 36px; font-size: .82rem; }
+.widgets .w-week .week { flex-wrap: wrap; gap: var(--s3); justify-content: center; text-align: center; font-weight: 700; font-size: .85rem; }
+@media (max-width: 760px) {
+  .cal-nav h2 { min-width: 0; font-size: 1.15rem; }
+  .month { gap: 2px; }
+  .month__day { min-height: 3rem; padding: 0; }
+  .month__day--on { background: #e6d3a9; }
+  .month__day > .cal-item, .month__more { display: none; }
+  .month__num { justify-items: center; align-content: center; min-height: 3rem; }
+  .month__num i { display: flex; min-height: 6px; }
+  .agenda { display: grid; gap: var(--s2); margin-top: var(--s3); }
+  .agenda .cal-item { min-height: 44px; font-size: .875rem; }
+}
+
+/* time and month cards */
+.modal:has(> .clockface) { width: min(22rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; overflow-y: auto; background: #f9ecd3; border: 1px solid #e3c48f; }
+.clockface { display: grid; gap: var(--s3); }
+.clockface > output { text-align: center; font: 600 2.4rem var(--serif); font-variant-numeric: tabular-nums; }
+.clockface__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.clockface__grid--months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.clockface__grid button { min-height: 40px; border: 1px solid #e3cc9d; border-radius: var(--r-pill); background: #fff6e3; font: 600 .9rem var(--sans); color: var(--text); cursor: pointer; }
+.clockface__grid button:hover { background: #efd9b0; }
+.clockface__grid button[aria-pressed='true'] { background: var(--forest); border-color: var(--forest); color: var(--cream); }
+.clockface footer { display: flex; justify-content: space-between; }
+.yearstep { display: flex; align-items: center; justify-content: space-between; font: 600 1.6rem var(--serif); }
+.cal-nav h2 button { min-height: 44px; min-width: 100%; padding: 0 var(--s2); border: 0; border-radius: var(--r-pill); background: none; font: inherit; color: inherit; cursor: pointer; }
+.cal-nav h2 button:hover { background: #e6d3a9; }
+.namerow { display: flex; align-items: center; gap: var(--s2); }
+.namerow .title-input { flex: 1; min-width: 0; }
+.namerow .pop__panel { left: 0; right: auto; top: calc(100% + 4px); bottom: auto; }

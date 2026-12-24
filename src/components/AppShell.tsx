@@ -1,35 +1,52 @@
-import { useEffect, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Feather, Settings } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { useAutoDelete } from '../data/useAutoDelete';
+import Ambience from './Ambience';
+import Backdrop from './Backdrop';
+import Gabriel from './Gabriel';
 import NavItem from './NavItem';
 import { sections } from '../config/navigation';
 import { assets, cssImage } from '../config/assets';
 
 const b = assets.backgrounds;
 const images = {
-  '--img-desktop': cssImage(b.sanctuaryDesktop),
-  '--img-mobile': cssImage(b.sanctuaryMobile),
+  '--img-blank': cssImage(b.blank),
   '--img-sidebar': cssImage(b.sidebar),
-  '--img-library': cssImage(b.libraryTile),
   '--img-dnd': cssImage(b.dnd),
-  '--img-plants': cssImage(assets.decorations.bookPanelPlants),
 } as CSSProperties;
 
 const Brand = () => (
-  <Link to="/" className="brand"><Feather size={26} aria-hidden />Gabriel’s Grimoire</Link>
+  <Link to="/" className="brand" aria-label="Codex home"><img src={assets.icon!} alt="" /><span>Codex</span></Link>
 );
 
 export default function AppShell() {
-  const { pathname } = useLocation();
-  const section = sections.find((s) => s.path === pathname) ?? sections[0];
+  const { pathname, search } = useLocation();
+  const onMap = pathname === '/archives' && search.includes('tab=map');
+  const [shownOnMap, setShownOnMap] = useState(false);
+  useEffect(() => { if (!onMap) setShownOnMap(false); }, [onMap]);
+  const section = sections.find((s) => s.path === pathname || (s.path !== '/' && pathname.startsWith(`${s.path}/`))) ?? sections[0];
+
+  useAutoDelete();
+  // Your last choice is remembered on every page, the library included.
+  const [tucked, setTucked] = useState(() => { try { return localStorage.getItem('codex:menu') === 'hidden'; } catch { return false; } });
+  const open = onMap ? shownOnMap : !tucked;
+  const toggle = () => {
+    if (onMap) return setShownOnMap(!shownOnMap);
+    setTucked(!tucked);
+    try { localStorage.setItem('codex:menu', tucked ? 'shown' : 'hidden'); } catch { /* not remembered */ }
+  };
 
   useEffect(() => {
-    document.title = `${section.title} · Gabriel’s Grimoire`;
+    document.title = `${section.title} · Codex`;
     window.scrollTo(0, 0);
   }, [section]);
 
   return (
-    <div className="shell" data-section={section.short.toLowerCase()} style={images}>
+    <div className="shell" data-section={section.short.toLowerCase()} data-nav={open ? 'open' : 'hidden'} style={images}>
+      {pathname === '/' && <><Backdrop /><Gabriel /></>}
+      <Ambience />
+      <button type="button" className="nav-toggle" aria-expanded={open} aria-label={open ? 'Hide menu' : 'Show menu'} onClick={toggle}>{open ? <PanelLeftClose size={20} /> : <PanelLeftOpen size={20} />}</button>
       <aside className="sidebar">
         <Brand />
         <nav aria-label="Main">
@@ -38,7 +55,6 @@ export default function AppShell() {
       </aside>
       <header className="topbar">
         <Brand />
-        <Link to="/grimoire" className="btn btn--ghost" aria-label="Open the Grimoire"><Settings size={20} /></Link>
       </header>
       <main className="main"><Outlet /></main>
       <nav className="bottom-nav" aria-label="Main">

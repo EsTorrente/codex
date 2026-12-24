@@ -1,3 +1,9 @@
-node_modules
-dist
-*.local
+node_modules/
+dist/
+*.zip
+.DS_Store
+# never publish local settings or secrets
+.env
+.env.*
+.dev.vars
+.wrangler/
