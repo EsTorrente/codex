@@ -1,11 +1,12 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Lock, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useAutoDelete } from '../data/useAutoDelete';
 import Ambience from './Ambience';
 import Backdrop from './Backdrop';
 import Gabriel from './Gabriel';
 import NavItem from './NavItem';
+import { lock } from './lock/session';
 import { sections } from '../config/navigation';
 import { assets, cssImage } from '../config/assets';
 
@@ -18,6 +19,10 @@ const images = {
 
 const Brand = () => (
   <Link to="/" className="brand" aria-label="Codex home"><img src={assets.icon!} alt="" /><span>Codex</span></Link>
+);
+
+const LockButton = () => (
+  <button type="button" className="lock-button" onClick={() => lock(true)}><Lock size={16} aria-hidden />Lock Codex</button>
 );
 
 export default function AppShell() {
@@ -52,9 +57,11 @@ export default function AppShell() {
         <nav aria-label="Main">
           {sections.map((s) => <NavItem key={s.path} to={s.path} label={s.title} Icon={s.Icon} />)}
         </nav>
+        <LockButton />
       </aside>
       <header className="topbar">
         <Brand />
+        <LockButton />
       </header>
       <main className="main"><Outlet /></main>
       <nav className="bottom-nav" aria-label="Main">
