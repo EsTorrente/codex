@@ -277,5 +277,9 @@ Add connection|Añadir conexión|Ajouter une connexion
 Open entry|Abrir ficha|Ouvrir la fiche
 Frame all|Ver todo|Tout voir
 Tidy up|Ordenar|Ranger
+Repeats|Se repite|Répétition
+One time|Una vez|Une fois
+Yearly|Cada año|Chaque année
+Every year|Cada año|Chaque année
 Next session|Próxima sesión|Prochaine séance
 `;

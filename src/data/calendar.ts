@@ -23,8 +23,17 @@ export function itemsBetween(from: Date, to: Date, { tasks, records, events }: S
   const out: Item[] = [];
   for (const task of tasks) if (task.status !== 'finished' && task.deadline && inside(task.deadline))
     out.push({ type: 'quest', task, key: task.id, date: task.deadline, start: '', end: '', title: task.title, color: typeColor.quest });
-  for (const event of events) if (inside(event.date))
-    out.push({ type: 'event', event, key: event.id, date: event.date, start: event.start ?? '', end: event.end ?? '', title: event.title, color: event.color || typeColor.event });
+  // yearly events appear on the same day of every year from their first one; 29 February falls back to the 28th
+  const dates = (e: CalendarEvent) => {
+    if (e.repeat !== 'yearly') return [e.date];
+    const [year, month, day] = e.date.split('-').map(Number);
+    const found: string[] = [];
+    for (let y = Math.max(year, from.getFullYear()); y <= to.getFullYear(); y++)
+      found.push(iso(new Date(y, month - 1, Math.min(day, new Date(y, month, 0).getDate()))));
+    return found;
+  };
+  for (const event of events) for (const date of dates(event)) if (inside(date))
+    out.push({ type: 'event', event, key: `${event.id}:${date}`, date, start: event.start ?? '', end: event.end ?? '', title: event.title, color: event.color || typeColor.event });
   const running = records.filter((r) => r.kind === 'campaign' && (r.values.status || 'Ongoing') === 'Ongoing' && !r.values.archived && r.schedule?.days.length);
   for (let d = from; iso(d) <= last; d = addDays(d, 1)) for (const campaign of running) {
     const s = campaign.schedule!, date = iso(d);

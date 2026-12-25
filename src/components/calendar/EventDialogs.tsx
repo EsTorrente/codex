@@ -35,6 +35,9 @@ export function EventEditor({ initial, onClose }: { initial: CalendarEvent; onCl
           <input className="title-input" aria-label="Title" placeholder="Title" autoFocus value={d.title} onChange={(e) => set({ title: e.target.value })} />
         </div>
         <label className="field"><span>Date</span><input className="input" type="date" value={d.date} onChange={(e) => set({ date: e.target.value })} /></label>
+        <div className="field"><span>Repeats</span>
+          <div className="pillrow seg">{([[undefined, 'One time'], ['yearly', 'Yearly']] as const).map(([repeat, label]) => <button type="button" key={label} aria-pressed={d.repeat === repeat} onClick={() => set({ repeat })}>{label}</button>)}</div>
+        </div>
         <div className="pair">
           <TimePicker label="Starts (optional)" value={d.start ?? ''} onChange={(start) => set({ start })} />
           <TimePicker label="Ends (optional)" value={d.end ?? ''} onChange={(end) => set({ end })} />
@@ -68,6 +71,7 @@ export function useItemDetails() {
         <Modal open title={item.type === 'event' && item.event.icon ? `${item.event.icon} ${item.title}` : item.title} onClose={close}>
           <div className="sheet">
             <p><strong>{fromIso(item.date).toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</strong> {[item.start, item.end].filter(Boolean).map(clockText).join('–')}</p>
+            {item.event.repeat === 'yearly' && <p>Every year</p>}
             {item.event.notes && <p className="paper">{item.event.notes}</p>}
             <footer>
               <Button variant="ghost" className="danger" onClick={() => void remove(item.event)}><Trash2 size={16} />Delete</Button>

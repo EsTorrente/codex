@@ -82,7 +82,7 @@ export interface Archive {
   log?: Partial<Record<'sessions' | 'events', { text: string; date: string }[]>>;
 }
 
-export interface CalendarEvent { id: string; title: string; icon?: string; date: string; start?: string; end?: string; color?: string; notes?: string; reminder?: Reminder }
+export interface CalendarEvent { id: string; title: string; icon?: string; date: string; start?: string; end?: string; color?: string; notes?: string; reminder?: Reminder; repeat?: 'yearly' }
 
 export interface Repository {
   listEvents(): Promise<CalendarEvent[]>;
